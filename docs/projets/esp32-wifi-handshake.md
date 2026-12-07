@@ -15,6 +15,9 @@ Ce document est le **module 02** du projet *ESP32 Pentest Hub*. Il prend la suit
 
 Spoiler : on ne « casse » rien du tout en direct. On vole une **poignée de main**, on rentre à la maison, et on devine le mot de passe tranquillement. Toute la magie (et toute la limite) est là.
 
+![Dashboard web de l'ESP32 Pentest Hub : reconnaissance et capture de handshake WPA2, en conditions réelles.](assets/esp32-wifi/01-dashboard-complet.png)
+*Le firmware en action : l'interface web embarquée, servie par l'ESP32 en point d'accès. Les BSSID et adresses MAC sont floutés — tout le reste est brut de capture.*
+
 | | |
 |---|---|
 | **Cible** | Mon réseau Wi-Fi perso (box domestique, 2,4 GHz) |
@@ -74,6 +77,9 @@ flowchart LR
     I -->|non| K([🛡️ Réseau résistant])
 ```
 
+![Balayage de l'environnement Wi-Fi : 27 points d'accès, dont un réseau à SSID masqué révélé avec ses clients.](assets/esp32-wifi/02-recon-environnement.png)
+*La recon en vrai : 27 AP cartographiés sur un canal. Noter la ligne `(masque)` — un SSID caché trahi par ses clients (cf. module 01). BSSID et MAC floutés.*
+
 ---
 
 ## 3. Capturer le handshake : le sniffer EAPOL
@@ -95,6 +101,9 @@ Mais capturer « de l'EAPOL », c'est pas assez. Il faut les **4** messages, et 
 > On vérifie aussi le **replay counter** (M1/M2 partagent le même, M3/M4 l'incrémentent) et l'**ANonce** (identique en M1 et M3). C'est ce qui garantit qu'on a un handshake **cohérent**, pas 4 bouts de 4 connexions différentes.
 
 Le firmware garde chaque trame EAPOL dans un petit buffer (longueur + data brute + horodatage + numéro de message) pour pouvoir l'exporter ensuite.
+
+![Module de capture : les 4 messages du handshake captés, badges M1 à M4 au vert.](assets/esp32-wifi/03-handshake-capture.png)
+*Handshake complet attrapé : `EAPOL captees:4`, les badges **M1 M2 M3 M4** passent au vert. Un clic sur « Deauth » a forcé la ré-association.*
 
 ---
 
@@ -127,6 +136,9 @@ Sur le papier, 3 lignes. En pratique, **c'est le truc qui m'a fait perdre le plu
 
 > [!danger] Le mur : le SDK bloque les trames brutes
 > `esp_wifi_80211_tx()` refuse d'envoyer une trame de deauth : la fonction interne `ieee80211_raw_frame_sanity_check()` du SDK la rejette (`unsupport frame type` → `ESP_ERR_INVALID_ARG`). C'est volontaire : Espressif a verrouillé l'envoi de trames de management forgées.
+
+![Code Arduino de la surcharge et moniteur série montrant l'échec ESP_ERR_INVALID_ARG.](assets/esp32-wifi/04-firmware-deauth.png)
+*La bataille en image : à gauche la tentative de surcharge (`ieee80211_raw_frame_sanity_check`), en bas le moniteur série crachant `wifi:unsupport frame type` puis `[DEAUTH] tx -> ESP_ERR_INVALID_ARG` — l'échec, avant le passage au core 2.0.17.*
 
 Les pistes testées, dans l'ordre, avec leurs échecs :
 
@@ -169,6 +181,12 @@ Panique brève, puis déclic : **mon réseau était en SSID masqué.** Donc le b
 
 **Correctif :** réinjecter le nom du réseau dans le beacon de la capture (le module 01 montre comment le récupérer passivement). Une fois l'ESSID réécrit dans le `.cap`, aircrack reconnaît la cible et accepte de travailler.
 
+> [!example] Essaie toi-même
+> Capture **entièrement anonymisée** (réseau `DEMO-WIFI`, adresses MAC factices, handshake M1→M4 complet) :
+> [:material-download: **handshake-demo.cap**](assets/esp32-wifi/handshake-demo.cap)
+>
+> Ouvre-la dans Wireshark (filtre `eapol`) ou `aircrack-ng handshake-demo.cap` pour voir la structure. *(Non cassable : SSID et MAC ont été modifiés, donc le handshake ne correspond plus à aucun mot de passe — c'est voulu, c'est une démo.)*
+
 ---
 
 ## 7. Le crack : deviner la réponse du problème de maths
@@ -198,6 +216,9 @@ Résultat (valeurs anonymisées — c'est une démo de lab) :
       Transient Key  : (PTK — masqué)
       EAPOL HMAC     : (MIC — masqué)
 ```
+
+![Sortie aircrack-ng : KEY FOUND, avec BSSID, ESSID et clés masqués.](assets/esp32-wifi/05-aircrack-keyfound.png)
+*Le résultat réel : `KEY FOUND!` quand le mot de passe est dans le dictionnaire. BSSID, ESSID et surtout la **Master Key (PMK)** sont masqués — voir l'encadré « confidentialité » plus bas pour comprendre pourquoi la PMK est aussi sensible que le mot de passe.*
 
 > [!question] Pourquoi « que » la force brute ?
 > Parce que chaque flèche de la hiérarchie est à sens unique (PBKDF2, HMAC). Il n'existe **pas** d'équation qui remonte du handshake au mot de passe. La seule voie, c'est **essayer**. WPA2 ne « se casse » pas — il se **devine**, et uniquement si le mot de passe est devinable.
@@ -234,6 +255,18 @@ Et un piège de confidentialité que j'ai appris en voulant partager une capture
 | **Facteur décisif** | **Uniquement** la force du mot de passe (longueur + aléa) |
 | **WPA3** | Immunise contre cette attaque (SAE/Dragonfly remplace le 4-way bruteforçable) |
 
+### WEP vs WPA2 vs WPA3 — ce qui change pour cette attaque
+
+| Critère | WEP | WPA/WPA2 | WPA3 |
+|---|:---:|:---:|:---:|
+| Année | 1997 | 2004 | 2018 |
+| Clé pré-partagée | PSK | PSK | **SAE** |
+| PMF (protection des trames de management) | ❌ | Optionnel | **Obligatoire** |
+| Connexion simplifiée | — | WPS | DPP |
+| **Attaque par dictionnaire hors-ligne** | 🔴 Vulnérable | 🔴 **Vulnérable** | 🟢 **Immunisé** |
+
+La seule case qui compte ici est la dernière : WPA2 reste **vulnérable au dictionnaire hors-ligne** (tout ce module), WPA3 ne l'est pas (l'échange SAE/Dragonfly n'est pas rejouable hors-ligne).
+
 ## 10. Recommandations / remédiation
 
 - **Mot de passe long et aléatoire** (≥ 16 caractères, non devinable) — c'est la **seule** variable qui compte face à cette attaque.
@@ -263,12 +296,6 @@ Et un piège de confidentialité que j'ai appris en voulant partager une capture
 WPA*01*pmkid*macap*macsta*essid***            # PMKID
 WPA*02*mic*macap*macsta*essid*anonce*eapol*…  # handshake EAPOL
 ```
-
-<!-- Pour ajouter une capture Wireshark anonymisée, déposer l'image dans assets/esp32-wifi/ et décommenter :
-![Handshake M1→M4 dans Wireshark (valeurs anonymisées)](assets/esp32-wifi/wireshark-handshake.png)
--->
-
----
 
 > [!quote] Leçon retenue
 > « WPA2 ne se casse pas, il se devine. Le handshake n'est que l'énoncé du problème — c'est ton mot de passe qui décide s'il a une solution. Un bon mot de passe transforme une attaque complète en simple perte de temps pour l'attaquant. »
