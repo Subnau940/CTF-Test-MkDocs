@@ -17,9 +17,18 @@ theme:
     repo: fontawesome/brands/github
     edit: material/source-pull
   palette:
+    - scheme: default
+      primary: black
+      accent: blue
+      toggle:
+        icon: material/weather-night
+        name: Passer en version sombre
     - scheme: slate
       primary: black
       accent: blue
+      toggle:
+        icon: material/white-balance-sunny
+        name: Passer en version claire
   # Polices servies par le site (docs/assets/fonts), sans appel à Google Fonts.
   font: false
   features:
@@ -40,11 +49,13 @@ theme:
 
 extra_css:
   - stylesheets/extra.css
+  - stylesheets/accueil.css
 
 extra_javascript:
   - javascripts/pdf-button.js
   - javascripts/contribute-target.js
   - javascripts/writeups.js
+  - javascripts/accueil.js
 
 hooks:
   - hooks/writeups.py

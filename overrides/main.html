@@ -2,7 +2,7 @@
 
 {#- Aperçu affiché quand une page est partagée (LinkedIn, Discord...). -#}
 {% block extrahead %}
-  <meta name="theme-color" content="#0b0f14">
+  <meta name="theme-color" content="#eceff3">
   {% if page %}
   {% set titre = config.site_name if page.is_homepage else page.title ~ " · " ~ config.site_author %}
   <meta property="og:type" content="{{ 'website' if page.is_homepage else 'article' }}">
