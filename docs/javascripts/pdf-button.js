@@ -19,15 +19,18 @@
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "pdf-download-btn";
-    btn.setAttribute("aria-label", "Télécharger ce writeup en PDF");
-    btn.innerHTML =
-      '<span class="pdf-download-btn__icon" aria-hidden="true">&#11015;</span>' +
-      '<span class="pdf-download-btn__label">Télécharger en PDF</span>';
+    btn.textContent = "Télécharger en PDF";
     btn.addEventListener("click", function () {
       window.print();
     });
 
-    article.insertBefore(btn, article.firstChild);
+    // Sous la ligne Plateforme / Catégorie / Difficulté, sinon sous le titre.
+    var meta = article.querySelector(".ctf-meta") || article.querySelector("h1");
+    if (meta) {
+      meta.after(btn);
+    } else {
+      article.insertBefore(btn, article.firstChild);
+    }
   }
 
   if (typeof document$ !== "undefined") {

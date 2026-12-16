@@ -1,41 +1,80 @@
 ---
 title: Accueil
+hide:
+  - navigation
+  - toc
+search:
+  exclude: true
 ---
 
-# Base de connaissances
+# Je garde le pourquoi, pas seulement le flag. {: .kb-titre }
 
-Mes notes de cybersécurité, rédigées au fil de l'apprentissage et tenues à jour : les writeups de CTF que je résous et la documentation de mes projets perso (IA, lab) et mes travaux pratiques de formation (réseau). Pour chaque sujet, je garde le *pourquoi* autant que le *comment* : la faille, la méthode, les erreurs, les fausses pistes.
+La base de connaissances de Mattéo Grech, en cybersécurité et réseaux : writeups de CTF, projets perso et travaux pratiques. Pour chaque sujet, la faille, la méthode, les erreurs et les fausses pistes.
+{: .kb-intro }
 
-<div class="grid cards" markdown>
+<div class="kb-actions" markdown>
+[Parcourir les %NB_WRITEUPS% writeups](ctf/index.md){ .md-button .md-button--primary }
+<button type="button" class="md-button kb-recherche" hidden>Rechercher une notion</button>
+</div>
 
--   :material-flag-checkered: **CTF**
+## Projets documentés
 
-    ---
+<div class="kb-projet" markdown>
+<div class="kb-projet__texte" markdown>
+### [Capturer un handshake WPA2 avec un ESP32](projets/esp32-wifi-handshake.md)
 
-    23 writeups (picoCTF principalement) en 5 catégories : cryptographie, forensic, reverse engineering, web, general skills.
+Un ESP32 à quelques euros transformé en outil d'audit Wi-Fi, testé sur mon propre réseau : reconnaissance, deauth ciblée, export `.cap`, puis crack hors ligne.
 
-    [:octicons-arrow-right-24: Voir les writeups](ctf/index.md)
+La conclusion tient en une phrase : WPA2 ne se casse pas, il se devine.
+</div>
+<div class="kb-projet__image" markdown>
+![Interface web du firmware : liste des réseaux détectés, identifiants floutés](projets/assets/esp32-wifi/01-dashboard-complet.png){ loading=lazy }
+</div>
+</div>
 
--   :material-robot-outline: **Projets**
+<div class="kb-projet" markdown>
+<div class="kb-projet__texte" markdown>
+### [Un agent IA de pentest, en local](projets/ia-heretic.md)
 
-    ---
+Un modèle Qwen3-8B dont j'ai retiré les refus, puis un harnais Python qui le laisse exécuter des commandes sur une Kali de lab isolé.
 
-    Mes projets perso, documentés : choix, bugs, remises en question et résultats.
+Le carnet de bord raconte aussi ce qui a coincé, à commencer par les hallucinations.
+</div>
+<dl class="kb-mesures">
+<div><dt>Refus restants</dt><dd>6 sur 100</dd></div>
+<div><dt>Divergence KL</dt><dd>0,0735</dd></div>
+<div><dt>Optimisation</dt><dd>200 essais, 2 h 17</dd></div>
+</dl>
+</div>
 
-    [:octicons-arrow-right-24: Voir les projets](projets/index.md)
+## Par où commencer dans les writeups
 
--   :material-lan: **Formation**
+<!-- selection: cryptography/small-trouble.md, reverse-engineering/bypassme.md, forensic/timeline-0.md, web-exploitation/old-sessions.md -->
 
-    ---
+[Voir les %NB_WRITEUPS% writeups](ctf/index.md)
 
-    Les TP réseau du Bachelor (VLAN et ACL, haute disponibilité, routage dynamique), rédigés en comptes rendus.
+## Travaux pratiques du Bachelor
 
-    [:octicons-arrow-right-24: Voir les TP](formation/index.md)
+<div class="kb-tp" markdown>
+
+- [VLAN, routage inter-VLAN et ACL](formation/vlan-routage-acl.md)
+
+    Segmenter par métier, router, puis cloisonner.
+
+- [Haute disponibilité : HSRP, STP, LACP](formation/haute-disponibilite.md)
+
+    Chaque mécanisme validé par une panne provoquée.
+
+- [Routage dynamique : RIP et OSPF](formation/routage-dynamique.md)
+
+    Deux domaines interconnectés par redistribution.
+
+- [MITM : ARP et DNS spoofing](formation/mitm-arp-dns.md)
+
+    L'attaque en lab isolé, puis les contre-mesures.
 
 </div>
 
-## Comment ce site fonctionne
+## Une erreur, une meilleure méthode ?
 
-Généré avec [MkDocs](https://www.mkdocs.org/) et [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) à partir de fichiers Markdown, il se reconstruit automatiquement à chaque `push` sur `main`. Les notes sont écrites dans Obsidian : les callouts (`> [!note]`) sont rendus tels quels.
-
-Chaque page propose un bouton de téléchargement PDF en haut. Une erreur, une meilleure méthode ? Voir [Contribuer](contributing.md).
+Le site est ouvert aux suggestions, sur chaque page. Voir [comment contribuer](contributing.md), ou découvrir [mon parcours et mes projets](https://www.matteo-grech.fr/) sur mon portfolio.

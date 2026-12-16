@@ -1,7 +1,9 @@
-site_name: Subnau — Base de connaissances
-site_description: Base de connaissances cybersécurité de Mattéo Grech — writeups CTF et documentation de projets (IA, lab)
-site_author: Subnau940
-repo_name: Subnau940/CTF-Test-MkDocs
+site_name: Mattéo Grech · Base de connaissances
+site_url: https://docs.matteo-grech.fr/
+site_description: "Base de connaissances de Mattéo Grech en cybersécurité et réseaux : writeups CTF, projets documentés et travaux pratiques."
+site_author: Mattéo Grech
+copyright: © Mattéo Grech
+repo_name: Code source
 repo_url: https://github.com/Subnau940/CTF-Test-MkDocs
 edit_uri: edit/main/docs/
 
@@ -9,18 +11,17 @@ theme:
   name: material
   language: fr
   custom_dir: overrides
-  favicon: assets/favicon.svg
+  favicon: assets/favicon.png
+  logo: assets/logo.webp
   icon:
-    logo: fontawesome/solid/terminal
     repo: fontawesome/brands/github
     edit: material/source-pull
   palette:
     - scheme: slate
       primary: black
-      accent: green
-  font:
-    text: JetBrains Mono
-    code: JetBrains Mono
+      accent: blue
+  # Polices servies par le site (docs/assets/fonts), sans appel à Google Fonts.
+  font: false
   features:
     - navigation.instant
     - navigation.instant.progress
@@ -43,6 +44,22 @@ extra_css:
 extra_javascript:
   - javascripts/pdf-button.js
   - javascripts/contribute-target.js
+  - javascripts/writeups.js
+
+hooks:
+  - hooks/writeups.py
+
+extra:
+  social:
+    - icon: fontawesome/solid/globe
+      link: https://www.matteo-grech.fr/
+      name: Portfolio
+    - icon: fontawesome/brands/github
+      link: https://github.com/Subnau940
+      name: GitHub
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/in/matteo-g-369b06268
+      name: LinkedIn
 
 markdown_extensions:
   - admonition
@@ -120,3 +137,4 @@ nav:
       - Routage dynamique (RIP, OSPF): formation/routage-dynamique.md
       - MITM (ARP/DNS spoofing): formation/mitm-arp-dns.md
   - Contribuer: contributing.md
+  - Portfolio: https://www.matteo-grech.fr/
