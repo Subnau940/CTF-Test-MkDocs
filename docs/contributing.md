@@ -86,13 +86,19 @@ commande-utilisée --avec des options
 Comment cette faille se manifeste en dehors d'un CTF, et comment s'en protéger.
 ````
 
-### 3. Ajouter la page à la navigation
+### 3. Ajouter la page à la liste et à la navigation
 
-Ouvre `mkdocs.yml` à la racine du repo, et ajoute une ligne dans la section `nav:` sous la bonne catégorie :
+Dans le fichier `index.md` de la catégorie, ajoute une ligne au tableau. C'est elle qui fait apparaître le writeup dans la liste filtrable de la page [CTF](ctf/index.md) :
+
+```markdown
+| [Mon challenge](mon-challenge.md) | La faille exploitée, en quelques mots | *Easy*{: .badge-easy} |
+```
+
+Puis ouvre `mkdocs.yml` à la racine du repo, et ajoute une ligne dans la section `nav:` sous la bonne catégorie :
 
 ```yaml
   - Cryptography:
-      - cryptography/index.md
+      - ctf/cryptography/index.md
       - Mon challenge: ctf/cryptography/mon-challenge.md   # <- nouvelle ligne
 ```
 
@@ -124,11 +130,11 @@ Sur la ligne de métadonnées, entoure la valeur de difficulté avec `*...*{: .c
 {: .ctf-meta}
 ```
 
-Classes disponibles : `.badge-intro` (cyan), `.badge-easy` (vert), `.badge-medium` (jaune), `.badge-hard` (rouge).
+Classes disponibles : `.badge-intro` (bleu), `.badge-easy` (vert), `.badge-medium` (jaune), `.badge-hard` (rouge).
 
 ## Bouton "Télécharger en PDF"
 
-Rien à faire : dès qu'une page contient un bloc `!!! success "Flag"`, le bouton de téléchargement PDF (impression navigateur stylée) apparaît automatiquement en haut de l'article — c'est ce qui identifie une page comme étant un writeup de challenge plutôt qu'une page d'index.
+Rien à faire : dès qu'une page contient un bloc `!!! success "Flag"`, le bouton de téléchargement PDF (impression navigateur stylée) apparaît automatiquement sous la ligne de métadonnées — c'est ce qui identifie une page comme étant un writeup de challenge plutôt qu'une page d'index.
 
 ## Blocs utiles (admonitions Material)
 

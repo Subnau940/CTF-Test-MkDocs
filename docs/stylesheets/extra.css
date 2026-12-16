@@ -1,287 +1,228 @@
 /* =====================================================================
-   CTF Writeups — thème "hacker terminal" (cyan / magenta sur fond noir)
+   Base de connaissances — même identité que www.matteo-grech.fr
+   Bleu : liens et navigation. Rouge : action principale et piège.
+   Archivo pour le texte, JetBrains Mono réservé au code.
    ===================================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Chakra+Petch:wght@600;700&display=swap");
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/archivo-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
 
 :root,
-[data-md-color-scheme="slate"] {
-  --ctf-bg: #070b12;
-  --ctf-bg-alt: #0a111a;
-  --ctf-panel: #0d1621;
-  --ctf-cyan: #22e1ff;
-  --ctf-cyan-dim: #0f6d82;
-  --ctf-magenta: #ff2f92;
-  --ctf-text: #d7e2ea;
-  --ctf-text-dim: #7d95a3;
-  --ctf-green: #39ff6a;
-  --ctf-yellow: #ffd23f;
-  --ctf-red: #ff4d6d;
-  --ctf-border: rgba(34, 225, 255, 0.32);
+[data-md-color-scheme="slate"][data-md-color-primary] {
+  --kb-fond: #0b0f14;
+  --kb-panneau: #11161d;
+  --kb-ligne: #272f3a;
+  --kb-texte: #e7ecf3;
+  --kb-texte-doux: #a3adb9;
+  --kb-bleu: #5ab0f6;
+  --kb-rouge: #ec5b5f;
+  --kb-rouge-plein: #c92c31;
+  --kb-vert: #5fcf92;
+  --kb-jaune: #e9bf5b;
 
-  --md-default-bg-color: var(--ctf-bg);
-  --md-default-fg-color: var(--ctf-text);
-  --md-default-fg-color--light: var(--ctf-text-dim);
-  --md-default-fg-color--lighter: #4a5c68;
-  --md-default-fg-color--lightest: #263340;
+  --md-text-font: "Archivo";
+  --md-code-font: "JetBrains Mono";
 
-  --md-primary-fg-color: #060a10;
-  --md-primary-bg-color: var(--ctf-cyan);
-  --md-primary-fg-color--light: #060a10;
-  --md-primary-fg-color--dark: #060a10;
+  --md-default-bg-color: var(--kb-fond);
+  --md-default-fg-color: var(--kb-texte);
+  --md-default-fg-color--light: var(--kb-texte-doux);
+  --md-default-fg-color--lighter: #65707e;
+  --md-default-fg-color--lightest: var(--kb-ligne);
 
-  --md-accent-fg-color: var(--ctf-magenta);
-  --md-accent-fg-color--transparent: rgba(255, 47, 146, 0.15);
-  --md-accent-bg-color: #0a0e14;
+  --md-primary-fg-color: var(--kb-fond);
+  --md-primary-fg-color--light: var(--kb-fond);
+  --md-primary-fg-color--dark: var(--kb-fond);
+  --md-primary-bg-color: var(--kb-texte);
+  --md-primary-bg-color--light: var(--kb-texte-doux);
 
-  --md-typeset-color: var(--ctf-text);
-  --md-typeset-a-color: var(--ctf-cyan);
+  --md-accent-fg-color: var(--kb-bleu);
+  --md-accent-fg-color--transparent: rgba(90, 176, 246, 0.12);
+  --md-accent-bg-color: var(--kb-fond);
 
-  --md-code-bg-color: var(--ctf-panel);
-  --md-code-fg-color: #c3e8ff;
+  --md-typeset-color: var(--kb-texte);
+  --md-typeset-a-color: var(--kb-bleu);
 
-  --md-footer-bg-color: #04070b;
-  --md-footer-bg-color--dark: #030508;
-  --md-footer-fg-color: var(--ctf-text);
-  --md-footer-fg-color--light: var(--ctf-text-dim);
+  --md-code-bg-color: var(--kb-panneau);
+  --md-code-fg-color: #d5deea;
 
-  --md-admonition-bg-color: var(--ctf-panel);
+  --md-footer-bg-color: var(--kb-fond);
+  --md-footer-bg-color--dark: var(--kb-fond);
+  --md-footer-fg-color: var(--kb-texte);
+  --md-footer-fg-color--light: var(--kb-texte-doux);
+  --md-footer-fg-color--lighter: var(--kb-texte-doux);
+
+  --md-admonition-bg-color: var(--kb-panneau);
+}
+
+:focus-visible {
+  outline: 2px solid var(--kb-bleu);
+  outline-offset: 3px;
 }
 
 /* ---------------------------------------------------------------------
-   Base / background
+   En-tête, onglets, navigation
    --------------------------------------------------------------------- */
 
-body {
-  background-color: var(--ctf-bg);
-  background-image:
-    linear-gradient(rgba(34, 225, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(34, 225, 255, 0.05) 1px, transparent 1px);
-  background-size: 34px 34px;
-  background-attachment: fixed;
+.md-header,
+.md-header--shadow {
+  box-shadow: none;
 }
 
-.md-typeset,
-.md-nav,
-.md-header,
-.md-tabs,
+[data-md-color-primary] .md-header,
+[data-md-color-primary] .md-tabs {
+  background-color: var(--kb-fond);
+}
+
+.md-header__title {
+  font-weight: 600;
+}
+
+.md-logo img {
+  border-radius: 0.3rem;
+}
+
+.md-search__form {
+  border: 1px solid var(--kb-ligne);
+  border-radius: 0.4rem;
+}
+
+.md-tabs {
+  border-bottom: 1px solid var(--kb-ligne);
+}
+
+.md-tabs__link {
+  font-size: 0.75rem;
+  font-weight: 500;
+  opacity: 1;
+  color: var(--kb-texte-doux);
+}
+
+.md-tabs__link:hover,
+.md-tabs__item--active .md-tabs__link {
+  color: var(--kb-texte);
+}
+
+.md-tabs__item--active {
+  box-shadow: inset 0 -2px var(--kb-bleu);
+}
+
+.md-nav__link--active {
+  font-weight: 600;
+}
+
 .md-footer {
-  font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  border-top: 1px solid var(--kb-ligne);
+}
+
+.md-footer-meta {
+  border-top: 1px solid var(--kb-ligne);
+}
+
+/* ---------------------------------------------------------------------
+   Texte courant
+   --------------------------------------------------------------------- */
+
+.md-typeset {
+  line-height: 1.65;
 }
 
 .md-typeset h1,
 .md-typeset h2,
-.md-typeset h3,
-.md-header__title,
-.md-nav__title,
-.md-tabs__link {
-  font-family: "Chakra Petch", "JetBrains Mono", monospace;
-  text-transform: none;
+.md-typeset h3 {
+  color: var(--kb-texte);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 
-/* ---------------------------------------------------------------------
-   Headings
-   --------------------------------------------------------------------- */
-
 .md-typeset h1 {
+  font-size: clamp(1.5rem, 3.4vw, 2.1rem);
   font-weight: 700;
-  color: #eafcff;
-  text-shadow: 0 0 18px rgba(34, 225, 255, 0.45);
-  border-bottom: 2px solid var(--ctf-border);
-  padding-bottom: 0.4em;
-  letter-spacing: 0.02em;
+  font-stretch: 118%;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.7em;
 }
 
 .md-typeset h2 {
-  font-weight: 700;
-  color: var(--ctf-cyan);
-  margin-top: 2em;
-  padding-bottom: 0.25em;
-  border-bottom: 1px solid rgba(34, 225, 255, 0.18);
-}
-
-.md-typeset h2::before {
-  content: "❯ ";
-  color: var(--ctf-magenta);
-  text-shadow: 0 0 10px rgba(255, 47, 146, 0.6);
+  font-size: 1.25rem;
+  font-stretch: 110%;
+  margin-top: 2.2em;
 }
 
 .md-typeset h3 {
-  color: #9fe9ff;
-  font-weight: 700;
+  font-size: 0.975rem;
 }
-
-/* ---------------------------------------------------------------------
-   Links
-   --------------------------------------------------------------------- */
-
-.md-typeset a {
-  text-decoration-color: rgba(34, 225, 255, 0.4);
-}
-
-.md-typeset a:hover {
-  color: var(--ctf-magenta);
-  text-decoration-color: var(--ctf-magenta);
-}
-
-/* ---------------------------------------------------------------------
-   Header / tabs
-   --------------------------------------------------------------------- */
-
-.md-header {
-  background: linear-gradient(180deg, #060a10 0%, #04070b 100%);
-  border-bottom: 1px solid var(--ctf-border);
-  box-shadow: 0 1px 24px rgba(34, 225, 255, 0.08);
-}
-
-.md-header__title,
-.md-header__topic {
-  font-weight: 700;
-  letter-spacing: 0.03em;
-}
-
-.md-tabs {
-  background: #04070b;
-  border-bottom: 1px solid var(--ctf-border);
-}
-
-.md-tabs__link {
-  opacity: 0.75;
-  font-weight: 600;
-}
-
-.md-tabs__link:hover,
-.md-tabs__link--active {
-  opacity: 1;
-  color: var(--ctf-cyan);
-}
-
-/* ---------------------------------------------------------------------
-   Left navigation
-   --------------------------------------------------------------------- */
-
-.md-nav__item .md-nav__link--active {
-  color: var(--ctf-magenta);
-  font-weight: 700;
-}
-
-.md-nav__link:focus,
-.md-nav__link:hover {
-  color: var(--ctf-cyan);
-}
-
-/* ---------------------------------------------------------------------
-   Right sidebar (table of contents) — terminal checklist look
-   --------------------------------------------------------------------- */
-
-.md-sidebar--secondary .md-nav__title {
-  color: var(--ctf-cyan);
-  font-weight: 700;
-}
-
-.md-sidebar--secondary .md-nav__title::before {
-  content: "☰ ";
-}
-
-.md-sidebar--secondary .md-nav__link {
-  color: var(--ctf-text-dim);
-}
-
-.md-sidebar--secondary .md-nav__link::before {
-  content: "[ ] ";
-  color: var(--ctf-cyan-dim);
-  white-space: pre;
-}
-
-.md-sidebar--secondary .md-nav__link--active,
-.md-sidebar--secondary .md-nav__link[data-md-state="blur"]:hover {
-  color: var(--ctf-magenta);
-}
-
-.md-sidebar--secondary .md-nav__link--active::before {
-  content: "[x] ";
-  color: var(--ctf-magenta);
-}
-
-/* ---------------------------------------------------------------------
-   Code blocks — terminal chrome
-   --------------------------------------------------------------------- */
 
 .md-typeset .highlight,
-.md-typeset pre {
-  background-color: var(--ctf-panel) !important;
+.md-typeset pre > code {
+  border-radius: 0.4rem;
 }
 
 .md-typeset .highlight {
-  border: 1px solid var(--ctf-border);
-  border-left: 3px solid var(--ctf-cyan);
-  border-radius: 2px;
-  box-shadow: 0 0 20px rgba(34, 225, 255, 0.06);
+  border: 1px solid var(--kb-ligne);
+}
+
+.md-typeset .highlight pre {
+  margin: 0;
 }
 
 .md-typeset code {
-  background-color: rgba(34, 225, 255, 0.08);
-  color: #c3e8ff;
+  border-radius: 0.2rem;
 }
 
-.md-typeset pre code {
-  background-color: transparent;
+.md-typeset :not(pre) > code {
+  background-color: #19212b;
+  overflow-wrap: anywhere;
 }
-
-.md-clipboard {
-  color: var(--ctf-cyan-dim);
-}
-
-.md-clipboard:hover {
-  color: var(--ctf-cyan);
-}
-
-/* ---------------------------------------------------------------------
-   Admonitions
-   --------------------------------------------------------------------- */
 
 .md-typeset .admonition,
 .md-typeset details {
-  border-radius: 2px;
-  border-width: 1px;
-  background-color: var(--ctf-panel);
+  border: 1px solid var(--kb-ligne);
+  border-radius: 0.4rem;
+  box-shadow: none;
+  font-size: 0.75rem;
 }
 
-.md-typeset .admonition-title,
-.md-typeset summary {
-  font-weight: 700;
+.md-typeset .admonition.success code {
+  font-size: 0.8rem;
 }
-
-.md-typeset .admonition.success,
-.md-typeset details.success {
-  border-color: var(--ctf-green);
-}
-
-.md-typeset .success > .admonition-title,
-.md-typeset .success > summary {
-  background-color: rgba(57, 255, 106, 0.1);
-}
-
-/* ---------------------------------------------------------------------
-   Tables
-   --------------------------------------------------------------------- */
 
 .md-typeset table:not([class]) {
-  border: 1px solid var(--ctf-border);
+  border: 1px solid var(--kb-ligne);
+  border-radius: 0.4rem;
+  box-shadow: none;
   font-size: 0.75rem;
 }
 
 .md-typeset table:not([class]) th {
-  background-color: rgba(34, 225, 255, 0.1);
-  color: var(--ctf-cyan);
+  color: var(--kb-texte-doux);
+  font-weight: 600;
 }
 
-.md-typeset table:not([class]) tr:hover {
-  background-color: rgba(34, 225, 255, 0.05);
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  border-color: var(--kb-ligne);
+}
+
+.md-typeset img {
+  border-radius: 0.4rem;
 }
 
 /* ---------------------------------------------------------------------
-   Difficulty badges (attached via attr_list, e.g. *Easy*{: .badge-easy})
+   Writeups : métadonnées, difficulté, réflexes, PDF
    --------------------------------------------------------------------- */
 
 .md-typeset .badge-intro,
@@ -289,203 +230,352 @@ body {
 .md-typeset .badge-medium,
 .md-typeset .badge-hard {
   font-style: normal;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
-.md-typeset .badge-intro {
-  color: var(--ctf-cyan);
-  text-shadow: 0 0 8px rgba(34, 225, 255, 0.5);
-}
-
-.md-typeset .badge-easy {
-  color: var(--ctf-green);
-  text-shadow: 0 0 8px rgba(57, 255, 106, 0.5);
-}
-
-.md-typeset .badge-medium {
-  color: var(--ctf-yellow);
-  text-shadow: 0 0 8px rgba(255, 210, 63, 0.5);
-}
-
-.md-typeset .badge-hard {
-  color: var(--ctf-red);
-  text-shadow: 0 0 8px rgba(255, 77, 109, 0.5);
-}
-
-/* ---------------------------------------------------------------------
-   Challenge metadata bar (Plateforme / Catégorie / Difficulté)
-   --------------------------------------------------------------------- */
+.md-typeset .badge-intro { color: var(--kb-bleu); }
+.md-typeset .badge-easy { color: var(--kb-vert); }
+.md-typeset .badge-medium { color: var(--kb-jaune); }
+.md-typeset .badge-hard { color: var(--kb-rouge); }
 
 .md-typeset p.ctf-meta {
-  display: block;
-  padding: 0.6em 1em;
-  margin: 0.5em 0 1.5em;
-  border: 1px solid var(--ctf-border);
-  border-left: 3px solid var(--ctf-magenta);
-  background-color: var(--ctf-panel);
-  font-size: 0.85rem;
+  margin: 0 0 1rem;
+  color: var(--kb-texte-doux);
+  font-size: 0.75rem;
 }
 
 .md-typeset p.ctf-meta strong {
-  color: var(--ctf-text-dim);
-  text-transform: uppercase;
-  font-size: 0.75em;
-  letter-spacing: 0.04em;
+  font-weight: 400;
+}
+
+/* Les réflexes sont ce qu'on vient relire : on les détache du reste. */
+.md-typeset #reflexes-a-retenir + ul,
+.md-typeset #lecons-retenues-reflexes-a-garder + ul,
+.md-typeset #lecons-retenues-automatismes-a-garder + ul {
+  margin-left: 0;
+  padding: 1rem 1.2rem 1rem 1rem;
+  border: 1px solid rgba(90, 176, 246, 0.35);
+  border-radius: 0.5rem;
+  background-color: rgba(90, 176, 246, 0.07);
+}
+
+.pdf-download-btn {
+  display: block;
+  margin: 0 0 1.4rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--kb-ligne);
+  border-radius: 0.4rem;
+  color: var(--kb-texte);
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.pdf-download-btn:hover {
+  border-color: var(--kb-bleu);
+  color: var(--kb-bleu);
 }
 
 /* ---------------------------------------------------------------------
-   Contribute page — "you came from X" target box (contribute-target.js)
+   Boutons
    --------------------------------------------------------------------- */
+
+.md-typeset .md-button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--kb-ligne);
+  border-radius: 0.5rem;
+  background-color: transparent;
+  color: var(--kb-texte);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.md-typeset .md-button:hover,
+.md-typeset .md-button:focus-visible {
+  border-color: var(--kb-bleu);
+  background-color: transparent;
+  color: var(--kb-bleu);
+}
+
+.md-typeset .md-button--primary,
+.md-typeset .md-button--primary:focus-visible {
+  border-color: var(--kb-rouge-plein);
+  background-color: var(--kb-rouge-plein);
+  color: #fff;
+}
+
+.md-typeset .md-button--primary:hover {
+  border-color: #a92328;
+  background-color: #a92328;
+  color: #fff;
+}
 
 .md-typeset .contribute-target {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.8em;
-  margin: 1.2em 0 1.6em;
-  padding: 0.9em 1.1em;
-  border: 1px solid var(--ctf-border);
-  border-left: 3px solid var(--ctf-green);
-  background-color: var(--ctf-panel);
+  gap: 0.8rem;
+  margin: 1.2rem 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--kb-ligne);
+  border-radius: 0.5rem;
+  background-color: var(--kb-panneau);
 }
 
 .md-typeset .contribute-target__label {
   margin: 0;
-  color: var(--ctf-text-dim);
+}
+
+.md-typeset .contribute-target__btn {
+  font-weight: 600;
+}
+
+.contribute-target__icon {
+  margin-right: 0.4em;
+}
+
+/* ---------------------------------------------------------------------
+   Liste des writeups : la faille d'abord, le nom du challenge ensuite
+   --------------------------------------------------------------------- */
+
+.md-typeset ul.kb-liste {
+  margin: 1.2rem 0;
+  border-top: 1px solid var(--kb-ligne);
+}
+
+.md-typeset ul.kb-liste li {
+  margin: 0;
+  border-bottom: 1px solid var(--kb-ligne);
+  list-style: none;
+}
+
+.md-typeset .kb-liste a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.1rem 1rem;
+  padding: 0.75rem 0;
+  color: var(--kb-texte-doux);
+  font-size: 0.75rem;
+}
+
+.md-typeset .kb-liste .kb-concept {
+  grid-column: 1 / -1;
+  color: var(--kb-texte);
   font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
-.md-typeset .contribute-target__label code {
-  color: var(--ctf-green);
+.md-typeset .kb-liste a:hover .kb-concept {
+  color: var(--kb-bleu);
 }
 
-.contribute-target__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  padding: 0.55em 1.1em;
-  background-color: var(--ctf-green);
-  color: #04070b;
-  border: 1px solid var(--ctf-green);
-  border-radius: 2px;
-  font-family: "JetBrains Mono", monospace;
-  font-weight: 700;
-  font-size: 0.78rem;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  text-decoration: none !important;
-  transition: box-shadow 0.15s ease, transform 0.15s ease;
+.md-typeset .kb-liste .kb-categorie {
+  display: none;
 }
 
-.contribute-target__btn:hover {
-  box-shadow: 0 0 20px rgba(57, 255, 106, 0.5);
-  transform: translateY(-1px);
-  color: #04070b !important;
+@media screen and (min-width: 60em) {
+  .md-typeset .kb-liste a {
+    grid-template-columns: minmax(0, 1fr) 10rem 8rem 5.5rem;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .md-typeset .kb-liste .kb-concept {
+    grid-column: auto;
+  }
+
+  .md-typeset .kb-liste .kb-categorie {
+    display: block;
+  }
 }
 
-/* ---------------------------------------------------------------------
-   Per-page "Télécharger en PDF" button
-   --------------------------------------------------------------------- */
+.kb-filtres:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.6rem;
+}
 
-.pdf-download-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6em;
-  margin: 0 0 1.6em;
-  padding: 0.7em 1.4em;
-  overflow: hidden;
-  background: linear-gradient(135deg, rgba(34, 225, 255, 0.1), rgba(255, 47, 146, 0.08));
-  color: var(--ctf-cyan);
-  border: 1px solid var(--ctf-cyan);
-  border-radius: 4px;
-  font-family: "JetBrains Mono", monospace;
-  font-weight: 700;
-  font-size: 0.82rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+.kb-filtres button {
+  min-height: 2.2rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--kb-ligne);
+  border-radius: 0.5rem;
+  color: var(--kb-texte-doux);
+  font-family: inherit;
+  font-size: 0.7rem;
   cursor: pointer;
-  box-shadow: 0 0 0 1px rgba(34, 225, 255, 0.12), 0 0 22px rgba(34, 225, 255, 0.22);
-  transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  transition: border-color 0.2s, color 0.2s;
 }
 
-.pdf-download-btn::before {
-  content: "";
+.kb-filtres button:hover {
+  border-color: var(--kb-texte-doux);
+  color: var(--kb-texte);
+}
+
+.kb-filtres button[aria-pressed="true"] {
+  border-color: var(--kb-bleu);
+  background-color: rgba(90, 176, 246, 0.12);
+  color: var(--kb-texte);
+}
+
+.kb-statut {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(115deg, transparent 40%, rgba(34, 225, 255, 0.35) 50%, transparent 60%);
-  transform: translateX(-120%);
-  animation: pdf-btn-sweep 3.4s ease-in-out infinite;
-  pointer-events: none;
-}
-
-@keyframes pdf-btn-sweep {
-  0%, 35% {
-    transform: translateX(-120%);
-  }
-  65%, 100% {
-    transform: translateX(120%);
-  }
-}
-
-.pdf-download-btn:hover {
-  color: #04070b;
-  background-color: var(--ctf-cyan);
-  box-shadow: 0 0 34px rgba(34, 225, 255, 0.6);
-  transform: translateY(-1px);
-}
-
-.pdf-download-btn:active {
-  transform: translateY(0);
-}
-
-.pdf-download-btn__icon,
-.pdf-download-btn__label {
-  position: relative;
-  z-index: 1;
-}
-
-.pdf-download-btn__icon {
-  font-size: 1.05em;
-  filter: drop-shadow(0 0 6px currentColor);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 /* ---------------------------------------------------------------------
-   Home page buttons
+   Accueil
    --------------------------------------------------------------------- */
 
-.md-typeset .md-button {
-  border-radius: 2px;
-  font-weight: 700;
-  border-color: var(--ctf-cyan);
-  color: var(--ctf-cyan);
+.md-typeset h1.kb-titre {
+  max-width: 17em;
+  margin-top: 1.4rem;
+  font-size: clamp(1.7rem, 5.2vw, 3rem);
+  line-height: 1.07;
 }
 
-.md-typeset .md-button--primary {
-  background-color: var(--ctf-cyan);
-  border-color: var(--ctf-cyan);
-  color: #04070b;
+.md-typeset .kb-titre .headerlink {
+  display: none;
 }
 
-.md-typeset .md-button:hover {
-  box-shadow: 0 0 18px rgba(34, 225, 255, 0.5);
+.md-typeset .kb-intro {
+  max-width: 36rem;
+  color: var(--kb-texte-doux);
+  font-size: 0.9rem;
 }
 
-/* ---------------------------------------------------------------------
-   Footer
-   --------------------------------------------------------------------- */
+.md-typeset .kb-actions p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.4rem 0 3.5rem;
+}
 
-.md-footer-meta {
-  border-top: 1px solid var(--ctf-border);
+.md-typeset .kb-projet {
+  display: grid;
+  gap: 1.4rem;
+  margin: 1rem 0;
+  padding: 1.2rem;
+  border-radius: 0.8rem;
+  background-color: var(--kb-panneau);
+}
+
+.md-typeset .kb-projet h3 {
+  margin-top: 0;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.md-typeset .kb-projet__texte > p {
+  color: var(--kb-texte-doux);
+}
+
+.md-typeset .kb-projet__texte > :last-child,
+.md-typeset .kb-projet__image > p {
+  margin-bottom: 0;
+}
+
+.md-typeset .kb-projet__image > p {
+  margin-top: 0;
+}
+
+.md-typeset .kb-projet__image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--kb-ligne);
+  object-fit: cover;
+  object-position: top;
+}
+
+.md-typeset .kb-mesures {
+  align-self: center;
+  margin: 0;
+}
+
+.md-typeset .kb-mesures > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding: 0.6rem 0;
+}
+
+.md-typeset .kb-mesures > div + div {
+  border-top: 1px solid var(--kb-ligne);
+}
+
+.md-typeset .kb-mesures dt {
+  color: var(--kb-texte-doux);
+}
+
+.md-typeset .kb-mesures dd {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.md-typeset .kb-tp > ul {
+  display: grid;
+  gap: 1.2rem 2.4rem;
+  margin: 1.2rem 0;
+}
+
+.md-typeset .kb-tp > ul > li {
+  margin: 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--kb-ligne);
+  list-style: none;
+}
+
+.md-typeset .kb-tp p {
+  margin: 0;
+  color: var(--kb-texte-doux);
+}
+
+.md-typeset .kb-tp p:first-child {
+  font-weight: 600;
+}
+
+@media screen and (min-width: 48em) {
+  .md-typeset .kb-projet {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2.4rem;
+    padding: 1.8rem;
+  }
+
+  .md-typeset .kb-tp > ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 /* =====================================================================
    Print — the actual PDF output. A clean, professional report layout
    (light background, readable sans-serif, colored accents), independent
-   of the neon terminal theme used on screen — styled to match the look
+   of the dark theme used on screen — styled to match the look
    of the original hand-made writeup PDFs.
    ===================================================================== */
 
@@ -500,6 +590,42 @@ body {
     --pdf-panel: #f6f9fa;
   }
 
+  /* Couleurs du code : celles du thème sombre seraient illisibles sur papier. */
+  [data-md-color-scheme="slate"][data-md-color-primary] {
+    --md-default-fg-color: var(--pdf-ink);
+    --md-default-fg-color--light: var(--pdf-ink-dim);
+    --md-code-fg-color: #0f2a33;
+    --md-code-hl-color: transparent;
+    --md-code-hl-number-color: #a3341f;
+    --md-code-hl-special-color: #9c1f5c;
+    --md-code-hl-function-color: #5b3aa6;
+    --md-code-hl-constant-color: #5b3aa6;
+    --md-code-hl-keyword-color: #1f4fa3;
+    --md-code-hl-string-color: #17693a;
+    --md-code-hl-name-color: #0f2a33;
+    --md-code-hl-operator-color: #55636c;
+    --md-code-hl-punctuation-color: #55636c;
+    --md-code-hl-comment-color: #55636c;
+    --md-code-hl-generic-color: #55636c;
+    --md-code-hl-variable-color: #55636c;
+  }
+
+  .md-typeset p.ctf-meta,
+  .md-typeset .admonition,
+  .md-typeset details,
+  .md-typeset table:not([class]) {
+    font-size: 12px !important;
+  }
+
+  .md-typeset p.ctf-meta {
+    padding: 0.5em 0.9em;
+    color: var(--pdf-ink) !important;
+  }
+
+  .md-typeset .admonition.success code {
+    font-size: 13px;
+  }
+
   @page {
     margin: 16mm 14mm;
   }
@@ -508,6 +634,9 @@ body {
   .md-tabs,
   .md-sidebar,
   .md-footer,
+  .md-top,
+  .kb-filtres,
+  .kb-actions,
   .md-typeset .headerlink,
   .pdf-download-btn,
   .md-content__button,
@@ -537,7 +666,7 @@ body {
 
   /* Masthead — small branded strip above the title, like a report header */
   .md-content__inner::before {
-    content: "CTF WRITEUPS — SUBNAU940";
+    content: "MATTÉO GRECH — BASE DE CONNAISSANCES";
     display: block;
     color: var(--pdf-accent);
     font-weight: 700;
@@ -675,4 +804,17 @@ body {
   .badge-easy { color: #1a8a4a !important; }
   .badge-medium { color: #a86400 !important; }
   .badge-hard { color: #b5233a !important; }
+
+  .md-typeset #reflexes-a-retenir + ul,
+  .md-typeset #lecons-retenues-reflexes-a-garder + ul,
+  .md-typeset #lecons-retenues-automatismes-a-garder + ul {
+    background-color: var(--pdf-accent-soft) !important;
+    border-color: var(--pdf-line) !important;
+    break-inside: avoid;
+  }
+
+  .kb-liste a,
+  .kb-liste .kb-concept {
+    color: var(--pdf-ink) !important;
+  }
 }
