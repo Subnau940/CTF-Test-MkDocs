@@ -113,6 +113,7 @@ nav:
       - projets/index.md
       - IA Heretic locale (pentest): projets/ia-heretic.md
       - ESP32 — Handshake WPA2, deauth & crack: projets/esp32-wifi-handshake.md
+      - ESP32 — Evil Twin (rogue AP + captive portal): projets/esp32-wifi-eviltwin.md
   - Formation:
       - formation/index.md
       - VLAN, routage inter-VLAN et ACL: formation/vlan-routage-acl.md
